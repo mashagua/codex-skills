@@ -1,0 +1,7 @@
+interface:
+  display_name: "Report to Dashboard"
+  short_description: "把长报告转成交互式指标仪表盘"
+  default_prompt: "Use $report-to-dashboard to turn this PDF report into an interactive dashboard."
+
+policy:
+  allow_implicit_invocation: true

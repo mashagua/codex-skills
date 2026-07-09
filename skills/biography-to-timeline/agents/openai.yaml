@@ -1,0 +1,7 @@
+interface:
+  display_name: "Biography to Timeline"
+  short_description: "将传记文件或公开资料生成可交互人生时间线"
+  default_prompt: "Use $biography-to-timeline to turn this biography or public-source profile into an interactive timeline."
+
+policy:
+  allow_implicit_invocation: true
