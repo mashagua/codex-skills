@@ -1,6 +1,6 @@
-# Codex Skills
+# Content Intelligence Skills
 
-Personal Codex skills by `mashagua`.
+Codex skills for turning long-form content into interactive insight pages.
 
 ## Skills
 
