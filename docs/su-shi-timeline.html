@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>苏轼人生故事线</title>
+  <style>
+    :root {
+      --paper: #f7f0df;
+      --paper-2: #fff9eb;
+      --ink: #20221f;
+      --muted: #6d6659;
+      --line: #d8c5a1;
+      --seal: #a43e2c;
+      --green: #426f58;
+      --blue: #315f7d;
+      --gold: #b08432;
+      --shadow: 0 18px 48px rgba(51, 38, 18, .13);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 10%, rgba(164, 62, 44, .08), transparent 24%),
+        linear-gradient(90deg, rgba(66,111,88,.08) 1px, transparent 1px),
+        linear-gradient(rgba(176,132,50,.08) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 42px 42px, 42px 42px, auto;
+      font-family: ui-serif, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", serif;
+    }
+
+    a { color: inherit; }
+
+    header {
+      min-height: 78vh;
+      display: grid;
+      grid-template-columns: minmax(300px, 1.08fr) minmax(280px, .92fr);
+      gap: clamp(28px, 6vw, 80px);
+      align-items: center;
+      padding: 52px clamp(20px, 5vw, 76px) 36px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--seal);
+    }
+
+    h1 {
+      margin: 16px 0 18px;
+      font-size: clamp(56px, 11vw, 142px);
+      line-height: .86;
+      letter-spacing: 0;
+    }
+
+    .lede {
+      max-width: 760px;
+      color: #3d3a34;
+      font-size: clamp(18px, 2vw, 25px);
+      line-height: 1.58;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: rgba(255, 249, 235, .68);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: #4e473b;
+      font-weight: 750;
+      font-size: 13px;
+    }
+
+    .ink-scene {
+      position: relative;
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+    }
+
+    .scroll {
+      width: min(430px, 86vw);
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(120deg, #fff7e5, #ecdcb7);
+      border: 1px solid #c6ac75;
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(122, 91, 45, .28);
+    }
+
+    .mountain {
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: 12%;
+      height: 36%;
+      background:
+        radial-gradient(ellipse at 24% 80%, rgba(49, 95, 125, .7), transparent 38%),
+        radial-gradient(ellipse at 55% 70%, rgba(66, 111, 88, .72), transparent 42%),
+        radial-gradient(ellipse at 82% 82%, rgba(32, 34, 31, .58), transparent 34%);
+      filter: blur(.2px);
+      opacity: .82;
+    }
+
+    .moon {
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      right: 54px;
+      top: 54px;
+      background: #f5d98c;
+      box-shadow: 0 0 35px rgba(245, 217, 140, .42);
+    }
+
+    .calligraphy {
+      position: absolute;
+      left: 44px;
+      top: 50px;
+      writing-mode: vertical-rl;
+      font-size: 42px;
+      letter-spacing: .1em;
+      line-height: 1.35;
+      color: rgba(32, 34, 31, .82);
+    }
+
+    .seal {
+      position: absolute;
+      right: 48px;
+      bottom: 46px;
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      color: #fff7e5;
+      background: var(--seal);
+      font-size: 20px;
+      line-height: 1.1;
+      border-radius: 8px;
+      transform: rotate(-4deg);
+    }
+
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 12px clamp(18px, 5vw, 76px);
+      background: rgba(247, 240, 223, .93);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 9px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 800;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button.active {
+      background: var(--ink);
+      color: var(--paper-2);
+      border-color: var(--ink);
+    }
+
+    main {
+      padding: 36px clamp(18px, 5vw, 76px) 72px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(160px, 1fr));
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .metric {
+      min-height: 120px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 249, 235, .78);
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 34px;
+      line-height: 1;
+      color: var(--seal);
+    }
+
+    .metric span {
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(var(--blue), var(--gold), var(--green), var(--seal));
+    }
+
+    .event {
+      position: relative;
+      margin: 0 0 18px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 249, 235, .92);
+      box-shadow: 0 8px 24px rgba(51, 38, 18, .07);
+    }
+
+    .event::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 25px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--dot, var(--blue));
+      border: 3px solid var(--paper);
+      box-shadow: 0 0 0 1px var(--line);
+    }
+
+    .event[data-era="early"] { --dot: var(--blue); }
+    .event[data-era="official"] { --dot: var(--gold); }
+    .event[data-era="huangzhou"] { --dot: var(--green); }
+    .event[data-era="late"] { --dot: var(--seal); }
+    .event.hidden { display: none; }
+
+    .date {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .confidence {
+      border: 1px solid rgba(164, 62, 44, .28);
+      color: var(--seal);
+      background: rgba(164, 62, 44, .08);
+      border-radius: 999px;
+      padding: 3px 7px;
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 8px 0 8px;
+      font-size: clamp(23px, 3vw, 35px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .event p {
+      margin: 0;
+      color: #3f3b34;
+      line-height: 1.66;
+      font-size: 16px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .tag, .source {
+      border: 1px solid rgba(32, 34, 31, .14);
+      background: rgba(255, 255, 255, .42);
+      color: #494237;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .source {
+      color: var(--blue);
+      border-color: rgba(49, 95, 125, .22);
+    }
+
+    aside {
+      position: sticky;
+      top: 74px;
+      overflow: hidden;
+      border: 1px solid #1d241e;
+      border-radius: 8px;
+      background: #20251f;
+      color: #fff5de;
+      box-shadow: var(--shadow);
+    }
+
+    .side-block {
+      padding: 20px;
+      border-bottom: 1px solid rgba(255, 245, 222, .13);
+    }
+
+    .side-block:last-child { border-bottom: 0; }
+    .side-block h3 { margin: 0 0 10px; font-size: 17px; }
+    .side-block p, .side-block li {
+      color: rgba(255, 245, 222, .78);
+      line-height: 1.58;
+      font-size: 14px;
+    }
+    .side-block ul { margin: 0; padding-left: 18px; }
+    .side-block a { color: #f4d78e; }
+
+    .works {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .work {
+      border: 1px solid rgba(255, 245, 222, .14);
+      border-radius: 8px;
+      padding: 10px;
+      background: rgba(255, 245, 222, .05);
+    }
+
+    footer {
+      padding: 24px clamp(18px, 5vw, 76px) 44px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      header, .layout { grid-template-columns: 1fr; }
+      header { min-height: auto; }
+      aside { position: static; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .metrics { grid-template-columns: 1fr; }
+      .ink-scene { min-height: 320px; }
+      .calligraphy { font-size: 34px; }
+      .event { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <section>
+      <div class="eyebrow">Biography to Timeline · Public Sources Edition</div>
+      <h1>苏轼<br>故事线</h1>
+      <p class="lede">他不是一条直线上升的仕途，而是一条被新旧党争、贬谪、山水、诗文和民生工程不断折返的生命线。越被放逐，越把日常活成文学、政绩与人格。</p>
+      <div class="hero-meta">
+        <span class="pill">1037-1101</span>
+        <span class="pill">眉州眉山</span>
+        <span class="pill">字子瞻，号东坡居士</span>
+        <span class="pill">北宋文学家、政治家、艺术家</span>
+      </div>
+    </section>
+    <section class="ink-scene" aria-label="东坡、月与赤壁意象">
+      <div class="scroll">
+        <div class="moon"></div>
+        <div class="calligraphy">东坡<br>清风<br>明月</div>
+        <div class="mountain"></div>
+        <div class="seal">苏<br>轼</div>
+      </div>
+    </section>
+  </header>
+
+  <nav class="controls" aria-label="时间线筛选">
+    <button class="active" data-filter="all">全部</button>
+    <button data-filter="early">眉山与成名</button>
+    <button data-filter="official">地方治理</button>
+    <button data-filter="huangzhou">黄州转化</button>
+    <button data-filter="late">岭海晚年</button>
+  </nav>
+
+  <main>
+    <section class="metrics" aria-label="人生概览">
+      <div class="metric"><strong>64</strong><span>享年约六十四岁。其生卒日期常按公历 1037 年 1 月 8 日至 1101 年 8 月 24 日折算。</span></div>
+      <div class="metric"><strong>1057</strong><span>与弟苏辙同年中进士，进入北宋政治与文学舞台。</span></div>
+      <div class="metric"><strong>1079</strong><span>乌台诗案成为命运转折点，此后黄州岁月孕育“东坡”。</span></div>
+      <div class="metric"><strong>3</strong><span>黄州、惠州、儋州，是理解苏轼后半生的三处贬谪坐标。</span></div>
+    </section>
+
+    <section class="layout">
+      <div class="timeline">
+        <article class="event" data-era="early">
+          <div class="date">1037 · 眉州眉山 <span class="confidence">高</span></div>
+          <h2>出生在“三苏”的原点</h2>
+          <p>苏轼生于眉州眉山。三苏祠网站与新华网均说明，三苏祠所在处为苏洵、苏轼、苏辙父子的故居，后来成为纪念“三苏”的文化空间。这一点，是苏轼故事线的地理起点。</p>
+          <div class="tags"><span class="tag">眉山</span><span class="tag">三苏</span><span class="source">三苏祠 / 新华网</span></div>
+        </article>
+
+        <article class="event" data-era="early">
+          <div class="date">1040s-1050s · 家学与母教 <span class="confidence">中</span></div>
+          <h2>母亲程氏、父亲苏洵与早年的价值底色</h2>
+          <p>传统年谱和传记材料常把苏轼的早年教育放在家学环境中理解：母亲教读、父亲文章、弟弟苏辙共同成长。后世谈“三苏”，不只谈才华，也谈家风、文脉与为政人格。</p>
+          <div class="tags"><span class="tag">家风</span><span class="tag">苏洵</span><span class="tag">苏辙</span><span class="source">新华网 / 年表材料</span></div>
+        </article>
+
+        <article class="event" data-era="early">
+          <div class="date">1057 · 嘉祐二年 <span class="confidence">高</span></div>
+          <h2>兄弟同榜中进士，欧阳修识才</h2>
+          <p>苏轼与苏辙赴京应试并中进士。此后他进入中央文坛与政坛，被欧阳修等前辈看见，也开始卷入北宋士大夫政治的复杂关系。</p>
+          <div class="tags"><span class="tag">进士</span><span class="tag">欧阳修</span><span class="tag">苏辙</span><span class="source">苏轼年表材料</span></div>
+        </article>
+
+        <article class="event" data-era="official">
+          <div class="date">1061-1065 · 凤翔 <span class="confidence">高</span></div>
+          <h2>第一段地方官经验：从文章进入现实</h2>
+          <p>制科后，苏轼授官并赴凤翔任职。凤翔时期让他真正接触地方行政，也让他的文章从才气展示转向对财政、民生、法度的持续关心。</p>
+          <div class="tags"><span class="tag">凤翔</span><span class="tag">地方官</span><span class="tag">仕途起步</span><span class="source">苏轼年表材料</span></div>
+        </article>
+
+        <article class="event" data-era="official">
+          <div class="date">1069-1071 · 新法争议 <span class="confidence">高</span></div>
+          <h2>反对急进新法，却也不等于守旧</h2>
+          <p>王安石变法时期，苏轼因政见与新党冲突，求外任而出京。后来他也并不完全站在旧党一边；他的政治气质更接近“看见弊病就要说出来”的士大夫担当。</p>
+          <div class="tags"><span class="tag">王安石变法</span><span class="tag">新旧党争</span><span class="tag">外任</span><span class="source">苏轼年表材料</span></div>
+        </article>
+
+        <article class="event" data-era="official">
+          <div class="date">1071-1074 · 杭州通判 <span class="confidence">高</span></div>
+          <h2>第一次杭州：湖山开始进入东坡生命</h2>
+          <p>苏轼到杭州任通判。杭州不是他仕途的最高点，却是他审美、民生和城市经验交汇的重要地点。后来再知杭州时，西湖治理会成为他的代表政绩之一。</p>
+          <div class="tags"><span class="tag">杭州</span><span class="tag">西湖</span><span class="tag">城市经验</span><span class="source">苏轼年表材料</span></div>
+        </article>
+
+        <article class="event" data-era="official">
+          <div class="date">1077 · 徐州抗洪 <span class="confidence">高</span></div>
+          <h2>徐州守城：诗人也要站在水前面</h2>
+          <p>知徐州期间，黄河决口，苏轼参与抗洪守城。新华网总结苏东坡为官事例时，也把徐州抗洪守城列为“为官一任造福一方”的代表之一。</p>
+          <div class="tags"><span class="tag">徐州</span><span class="tag">抗洪</span><span class="tag">民生</span><span class="source">新华网 / 年表材料</span></div>
+        </article>
+
+        <article class="event" data-era="huangzhou">
+          <div class="date">1079 · 乌台诗案 <span class="confidence">高</span></div>
+          <h2>几乎致命的文字狱，改写后半生</h2>
+          <p>苏轼因诗文被构陷入狱，后被贬黄州团练副使。乌台诗案不是普通贬官，而是生命与表达方式的转折：从此他更深地把政治挫败转化为文学、饮食、农事和山水。</p>
+          <div class="tags"><span class="tag">乌台诗案</span><span class="tag">黄州</span><span class="tag">转折</span><span class="source">苏轼年表材料</span></div>
+        </article>
+
+        <article class="event" data-era="huangzhou">
+          <div class="date">1081-1082 · 东坡与雪堂 <span class="confidence">高</span></div>
+          <h2>“东坡”不只是号，是生活方式</h2>
+          <p>黄州时期，朋友为苏轼请得城东坡地，他躬耕其上，自号“东坡居士”。从官场退到土地，他反而得到一个新的自己：能写、能种、能吃，也能把苦境写得开阔。</p>
+          <div class="tags"><span class="tag">东坡居士</span><span class="tag">黄州</span><span class="tag">躬耕</span><span class="source">苏轼年表材料</span></div>
+        </article>
+
+        <article class="event" data-era="huangzhou">
+          <div class="date">1082 · 壬戌赤壁 <span class="confidence">高</span></div>
+          <h2>赤壁月夜：从困顿里写出宇宙感</h2>
+          <p>《前赤壁赋》题为 1082 年作品，维基文库页面保留了“壬戌之秋，七月既望”的文本信息。黄州赤壁并非三国古战场本址的简单复刻，而是苏轼借古战场、江月与人生短长，完成的一次精神转身。</p>
+          <div class="tags"><span class="tag">前赤壁赋</span><span class="tag">后赤壁赋</span><span class="tag">文学高峰</span><span class="source">维基文库</span></div>
+        </article>
+
+        <article class="event" data-era="official">
+          <div class="date">1085-1089 · 元祐回朝 <span class="confidence">高</span></div>
+          <h2>重新被召回，也重新陷入党争</h2>
+          <p>哲宗即位后，高太皇太后听政，苏轼一度回到朝廷并任翰林学士等职。但他既不完全附和旧党，也不能被新党接受，政治位置始终尴尬。</p>
+          <div class="tags"><span class="tag">元祐</span><span class="tag">翰林学士</span><span class="tag">党争</span><span class="source">苏轼年表材料</span></div>
+        </article>
+
+        <article class="event" data-era="official">
+          <div class="date">1089-1091 · 再知杭州 <span class="confidence">高</span></div>
+          <h2>苏堤：把政绩修成风景</h2>
+          <p>再任杭州时，苏轼治理西湖，取淤泥筑堤，后世称“苏堤”。新华网也把杭州治理西湖列入苏东坡造福一方的代表事例。这个节点说明：东坡不是只会写景，他会把景修出来。</p>
+          <div class="tags"><span class="tag">杭州</span><span class="tag">苏堤</span><span class="tag">水利</span><span class="source">新华网 / 年表材料</span></div>
+        </article>
+
+        <article class="event" data-era="late">
+          <div class="date">1094 · 惠州 <span class="confidence">高</span></div>
+          <h2>再贬岭南：越远，越日常</h2>
+          <p>绍圣年间，苏轼被贬惠州。惠州时期，他继续写诗、交友、修桥、关心地方事务。新华网将惠州引泉入城、化缘建桥列为他为官惠民的故事之一。</p>
+          <div class="tags"><span class="tag">惠州</span><span class="tag">岭南</span><span class="tag">修桥</span><span class="source">新华网 / 年表材料</span></div>
+        </article>
+
+        <article class="event" data-era="late">
+          <div class="date">1097 · 儋州 <span class="confidence">高</span></div>
+          <h2>贬到海南：把天涯变成讲学之地</h2>
+          <p>苏轼再贬儋州。年表材料记载其渡海到儋州；公开文化文章也常强调他在海南讲学、教化，对当地文教产生影响。这里是他生命地理上最远的一次放逐。</p>
+          <div class="tags"><span class="tag">儋州</span><span class="tag">海南</span><span class="tag">讲学</span><span class="source">年表材料 / 公开文化资料</span></div>
+        </article>
+
+        <article class="event" data-era="late">
+          <div class="date">1100 · 北归 <span class="confidence">高</span></div>
+          <h2>获赦北还：身体已经跟不上归途</h2>
+          <p>徽宗即位后，苏轼获赦北归。对东坡而言，北归不是凯旋，而是迟来的松绑：政治风向变了，但多年贬谪与奔波已经耗尽身体。</p>
+          <div class="tags"><span class="tag">北归</span><span class="tag">赦还</span><span class="tag">晚年</span><span class="source">苏轼年表材料</span></div>
+        </article>
+
+        <article class="event" data-era="late">
+          <div class="date">1101 · 常州 <span class="confidence">高</span></div>
+          <h2>病逝常州，归葬郏县</h2>
+          <p>1101 年，苏轼在北归途中病逝于常州，后归葬郏县。南宋以后追赠谥号“文忠”。他的一生没有稳定的政治胜利，却留下了极稳定的文化生命。</p>
+          <div class="tags"><span class="tag">常州</span><span class="tag">文忠</span><span class="tag">文化遗产</span><span class="source">苏轼年表材料</span></div>
+        </article>
+      </div>
+
+      <aside>
+        <div class="side-block">
+          <h3>一句话读法</h3>
+          <p>苏轼的人生不是“才子遇挫”，而是“士大夫在政治挤压中，把人格、审美和民生实践重新编织起来”。</p>
+        </div>
+        <div class="side-block">
+          <h3>四条主题线</h3>
+          <ul>
+            <li>家学与文名：眉山、三苏、欧阳修。</li>
+            <li>治理与民生：徐州抗洪、杭州苏堤、惠州修桥。</li>
+            <li>贬谪与转化：乌台诗案、黄州、东坡、赤壁。</li>
+            <li>岭海与遗产：惠州、儋州、讲学、文忠。</li>
+          </ul>
+        </div>
+        <div class="side-block">
+          <h3>代表作品坐标</h3>
+          <div class="works">
+            <div class="work">黄州：《前赤壁赋》《后赤壁赋》《念奴娇·赤壁怀古》</div>
+            <div class="work">密州：《江城子·密州出猎》《水调歌头·明月几时有》</div>
+            <div class="work">惠州、儋州：岭南诗文与晚年题跋</div>
+          </div>
+        </div>
+        <div class="side-block">
+          <h3>公开来源</h3>
+          <ul>
+            <li><a href="https://www.sscbwg.cn/">眉山三苏祠博物馆</a></li>
+            <li><a href="https://www.news.cn/politics/xxjxs/2022-11/11/c_1129111338.htm">新华网：三苏祠</a></li>
+            <li><a href="https://zh.wikipedia.org/wiki/%E8%8B%8F%E8%BD%BC">维基百科：苏轼</a></li>
+            <li><a href="https://zh.wikisource.org/wiki/%E5%89%8D%E8%B5%A4%E5%A3%81%E8%B3%A6">维基文库：前赤壁赋</a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    本页面基于公开资料整理，重点呈现故事线与节点关系；古代日期存在农历、公历换算和年谱差异，页面以年份为主。
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll("button[data-filter]");
+    const events = document.querySelectorAll(".event");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        buttons.forEach((item) => item.classList.toggle("active", item === button));
+        events.forEach((event) => {
+          event.classList.toggle("hidden", filter !== "all" && event.dataset.era !== filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
