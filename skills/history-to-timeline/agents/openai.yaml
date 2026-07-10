@@ -1,0 +1,7 @@
+interface:
+  display_name: "History to Timeline"
+  short_description: "将历史事件转成图像化交互时间线"
+  default_prompt: "Use $history-to-timeline to make this historical topic into a visual interactive timeline with memory-friendly image cards."
+
+policy:
+  allow_implicit_invocation: true

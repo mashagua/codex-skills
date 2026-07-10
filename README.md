@@ -12,6 +12,10 @@ Turn long PDF/HTML/Markdown/Word business reports, industry reports, annual repo
 
 Turn a biography file or public-source biographical materials into an interactive timeline webpage. Supports modern figures and historical figures such as Su Shi, Li Bai, Steve Jobs, or Einstein.
 
+### history-to-timeline
+
+Turn historical events, dynasties, wars, reforms, movements, cultural history, city history, or history files into a visual interactive timeline with low-text event cards, cause-effect chains, actors, maps, memory hooks, and AI illustration prompts.
+
 ## Install
 
 Copy a skill folder into your local Codex skills directory:
@@ -20,6 +24,7 @@ Copy a skill folder into your local Codex skills directory:
 mkdir -p ~/.codex/skills
 cp -R skills/report-to-dashboard ~/.codex/skills/
 cp -R skills/biography-to-timeline ~/.codex/skills/
+cp -R skills/history-to-timeline ~/.codex/skills/
 ```
 
 Restart Codex after installation so the skills are discovered.
